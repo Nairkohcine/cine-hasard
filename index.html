@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Roulette à Films</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Courier+Prime:wght@400;700&display=swap">
+<script>document.write('<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8E%9F%3C/text%3E%3C/svg%3E">')</script>
+<style>
+:root{--bg:#2e070e;--bg2:#4a0f1a;--gold:#e2b04a;--gold2:#a8741a;--cream:#f3e6c4;--red:#b3202a;--ink:#3a0a12;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,var(--bg2),var(--bg) 70%) var(--bg);color:var(--cream);font-family:"Courier Prime","Courier New",monospace;text-align:center;padding:0 16px 40px}
+.bar{display:flex;justify-content:space-between;gap:8px;max-width:640px;margin:0 auto;padding:14px 0}
+select,.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold2);border-radius:6px;padding:8px 10px;font:inherit;font-size:14px;cursor:pointer}
+select option{background:var(--bg);color:var(--cream)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.bulbs{height:12px;max-width:640px;margin:6px auto 0;background:radial-gradient(circle,#ffd66b 3px,transparent 4px) 0 0/22px 12px repeat-x}
+h1{font-family:Limelight,Georgia,serif;font-weight:400;font-size:clamp(34px,8vw,56px);color:var(--gold);margin:18px 0 6px;line-height:1.1;text-shadow:0 3px 0 #000a}
+#sub{max-width:44ch;margin:0 auto 22px;font-size:16px;line-height:1.5;opacity:.85}
+.machine{width:min(300px,100%);margin:0 auto}
+.globe{position:relative;aspect-ratio:1;border-radius:50%;border:9px solid var(--gold);background:radial-gradient(circle at 50% 40%,#1c0508,#0c0204);box-shadow:0 0 0 3px var(--gold2),inset 0 0 30px #000,0 14px 30px #0008}
+.globe canvas{width:100%;height:100%;display:block;border-radius:50%}
+.globe::after{content:"";position:absolute;inset:6% 12% auto 14%;height:34%;border-radius:50%;background:linear-gradient(#fff5,#fff0)}
+.base{position:relative;height:96px;margin:-14px auto 0;width:78%;background:linear-gradient(#c9303a,var(--red) 40%,#7a1119);border:3px solid var(--gold);border-radius:6px 6px 26px 26px}
+.crank{position:absolute;right:-24px;top:26px;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle,var(--gold),var(--gold2));border:3px solid var(--bg)}
+.crank b{position:absolute;left:50%;top:-12px;width:8px;height:24px;margin-left:-4px;border-radius:4px;background:var(--cream)}
+.slot{position:absolute;left:50%;bottom:-3px;width:74px;height:46px;margin-left:-37px;background:#120305;border:3px solid var(--gold);border-bottom:0;border-radius:36px 36px 0 0}
+.spin .globe{animation:shake .14s infinite}
+.spin .crank{animation:rot .7s linear infinite}
+@keyframes shake{50%{transform:translate(2px,-2px) rotate(.6deg)}}
+@keyframes rot{to{transform:rotate(360deg)}}
+.tray{position:relative;height:72px;margin-top:6px}
+.egg{position:absolute;left:50%;top:0;width:64px;height:64px;margin-left:-32px;z-index:3}
+.egg[hidden]{display:none}
+.egg i{position:absolute;left:0;width:100%;height:50%;transition:transform .7s ease,opacity .7s}
+.egg .t{top:0;border-radius:64px 64px 0 0;background:linear-gradient(#f6cf6a,#c8911f)}
+.egg .b{bottom:0;border-radius:0 0 64px 64px;background:linear-gradient(#e0414b,#8e1420)}
+.egg.drop{animation:drop .9s cubic-bezier(.3,.6,.4,1) both}
+@keyframes drop{0%{transform:translateY(-150px);opacity:0}15%{opacity:1}60%{transform:translateY(0)}78%{transform:translateY(-16px)}100%{transform:translateY(0)}}
+.egg.open .t{transform:translate(-28px,-30px) rotate(-30deg);opacity:0}
+.egg.open .b{transform:translate(28px,22px) rotate(25deg);opacity:0}
+.ticket{position:relative;z-index:2;width:min(340px,92%);margin:-34px auto 0;padding:22px 26px 16px;background:linear-gradient(#f7ebcb,#eadbb0);color:var(--ink);visibility:hidden;
+-webkit-mask:radial-gradient(circle 11px at 0 55%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 55%,#0000 97%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 55%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 55%,#0000 97%,#000) right/51% 100% no-repeat}
+.ticket.show{visibility:visible;animation:pull 1s ease-out both}
+@keyframes pull{from{clip-path:inset(0 0 100% 0);transform:translateY(-30px)}to{clip-path:inset(0);transform:none}}
+.ticket small{display:block;font-size:14px;color:var(--red);font-style:italic}
+.ticket h2{font-family:Limelight,Georgia,serif;font-weight:400;font-size:clamp(26px,7vw,34px);line-height:1.15;margin:12px 0 8px;overflow-wrap:anywhere}
+.ticket .yr{font-size:22px;font-weight:700;letter-spacing:.1em}
+.ticket .stub{margin-top:14px;padding-top:10px;border-top:2px dashed #3a0a1266;font-size:13px;opacity:.7}
+.btn{display:inline-block;margin-top:22px;padding:14px 28px;background:linear-gradient(var(--gold),var(--gold2));color:var(--ink);border:2px solid #fff3;border-radius:8px;font:700 18px "Courier Prime",monospace;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 #5a3b08}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #5a3b08}
+.btn:disabled{opacity:.5;cursor:default}
+.mini{display:block;margin:16px auto 0;padding:7px 16px;background:var(--red);color:var(--cream);border:1px solid #ffffff33;border-radius:6px;font:700 14px "Courier Prime",monospace;cursor:pointer}
+#count,#empty{font-size:14px;opacity:.7;margin-top:26px}
+#empty{color:var(--gold);opacity:1}
+dialog{width:min(560px,92vw);background:var(--bg);color:var(--cream);border:3px solid var(--gold);border-radius:10px;padding:20px;font-family:inherit;text-align:start}
+dialog::backdrop{background:#000a}
+dialog h3{font-family:Limelight,Georgia,serif;font-weight:400;color:var(--gold);font-size:24px;margin:0 0 8px}
+dialog p{font-size:15px;line-height:1.5;margin:0 0 12px}
+textarea{width:100%;height:170px;background:#190408;color:var(--cream);border:1px solid var(--gold2);border-radius:6px;padding:10px;font:13px "Courier Prime",monospace}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.row .btn{margin:0;font-size:16px;padding:10px 20px}
+#err{color:#ff8a8a;font-size:14px;min-height:20px}
+@media (prefers-reduced-motion:reduce){.spin .globe,.spin .crank{animation:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <select id="lang" aria-label="Langue / Language"></select>
+  <button class="ghost" id="imp" data-i="imp"></button>
+</header>
+<div class="bulbs" aria-hidden="true"></div>
+<h1 data-i="h"></h1>
+<p id="sub" data-i="sub"></p>
+<section class="machine" id="m">
+  <div class="globe"><canvas id="cv" width="600" height="600" aria-hidden="true"></canvas></div>
+  <div class="base"><div class="crank"><b></b></div><div class="slot"></div></div>
+</section>
+<div class="tray"><div class="egg" id="egg" hidden><i class="t"></i><i class="b"></i></div></div>
+<div class="ticket" id="tk" aria-live="polite">
+  <small data-i="ticket"></small>
+  <h2 id="tt"></h2>
+  <div class="yr" id="ty"></div>
+  <div class="stub" id="ts"></div>
+</div>
+<button class="btn" id="go" data-i="draw"></button>
+<div id="after" hidden>
+  <a class="btn" id="view" target="_blank" rel="noopener" data-i="view"></a>
+  <button class="mini" id="again" data-i="again"></button>
+</div>
+<p id="count"></p>
+<p id="empty" data-i="empty" hidden></p>
+
+<dialog id="dlg">
+  <h3 data-i="impTitle"></h3>
+  <p data-i="impHelp"></p>
+  <textarea id="ta" spellcheck="false" placeholder="Date,Name,Year,Letterboxd URI&#10;2024-01-01,Perfect Days,2023,https://boxd.it/..."></textarea>
+  <div id="err" role="alert"></div>
+  <div class="row">
+    <button class="btn" id="save" data-i="save"></button>
+    <label class="ghost" for="file" data-i="file"></label>
+    <input type="file" id="file" accept=".csv,.txt,text/csv,text/plain" hidden>
+    <button class="ghost" id="close" data-i="close"></button>
+  </div>
+</dialog>
+
+<script>
+const L={
+fr:{n:"Français",h:"La Roulette à Films",sub:"Quand tu ne sais pas quoi regarder, laisse le hasard choisir.",draw:"Tirer un film",again:"Relancer",view:"Voir sur Letterboxd",imp:"Ma watchlist",impTitle:"Importer ma watchlist",impHelp:"Colle le contenu de watchlist.csv (export Letterboxd) ou une liste de titres, un par ligne.",file:"Choisir un fichier CSV",save:"Enregistrer",close:"Fermer",count:"{n} films dans la roulette",empty:"Ta roulette est vide. Importe ta watchlist pour commencer.",err:"Aucun film reconnu. Vérifie le contenu collé.",ticket:"Ce soir, séance surprise"},
+en:{n:"English",h:"The Movie Lottery",sub:"Can’t decide what to watch? Let chance pick for you.",draw:"Draw a film",again:"Draw again",view:"View on Letterboxd",imp:"My watchlist",impTitle:"Import my watchlist",impHelp:"Paste the contents of watchlist.csv (Letterboxd export) or a list of titles, one per line.",file:"Choose a CSV file",save:"Save",close:"Close",count:"{n} films in the machine",empty:"The machine is empty. Import your watchlist to start.",err:"No films recognised. Check the pasted content.",ticket:"Tonight’s surprise screening"},
+es:{n:"Español",h:"La Lotería de Cine",sub:"¿No sabes qué ver? Deja que el azar elija.",draw:"Sacar una película",again:"Volver a sacar",view:"Ver en Letterboxd",imp:"Mi watchlist",impTitle:"Importar mi watchlist",impHelp:"Pega el contenido de watchlist.csv (exportación de Letterboxd) o una lista de títulos, uno por línea.",file:"Elegir un archivo CSV",save:"Guardar",close:"Cerrar",count:"{n} películas en la máquina",empty:"La máquina está vacía. Importa tu watchlist para empezar.",err:"No se reconoció ninguna película. Revisa el contenido pegado.",ticket:"Sesión sorpresa de esta noche"},
+de:{n:"Deutsch",h:"Die Film-Lotterie",sub:"Du weißt nicht, was du schauen sollst? Lass den Zufall entscheiden.",draw:"Film ziehen",again:"Nochmal ziehen",view:"Auf Letterboxd ansehen",imp:"Meine Watchlist",impTitle:"Watchlist importieren",impHelp:"Füge den Inhalt von watchlist.csv (Letterboxd-Export) oder eine Titelliste ein, ein Titel pro Zeile.",file:"CSV-Datei wählen",save:"Speichern",close:"Schließen",count:"{n} Filme in der Maschine",empty:"Die Maschine ist leer. Importiere deine Watchlist, um zu starten.",err:"Keine Filme erkannt. Prüfe den eingefügten Inhalt.",ticket:"Überraschungsvorstellung heute Abend"},
+it:{n:"Italiano",h:"La Lotteria dei Film",sub:"Non sai cosa guardare? Lascia scegliere al caso.",draw:"Estrai un film",again:"Estrai ancora",view:"Vedi su Letterboxd",imp:"La mia watchlist",impTitle:"Importa la watchlist",impHelp:"Incolla il contenuto di watchlist.csv (esportazione Letterboxd) o un elenco di titoli, uno per riga.",file:"Scegli un file CSV",save:"Salva",close:"Chiudi",count:"{n} film nella macchina",empty:"La macchina è vuota. Importa la watchlist per iniziare.",err:"Nessun film riconosciuto. Controlla il contenuto incollato.",ticket:"Proiezione a sorpresa di stasera"},
+pt:{n:"Português",h:"A Loteria de Filmes",sub:"Não sabes o que ver? Deixa a sorte escolher.",draw:"Tirar um filme",again:"Tirar outra vez",view:"Ver no Letterboxd",imp:"A minha watchlist",impTitle:"Importar a watchlist",impHelp:"Cola o conteúdo de watchlist.csv (exportação do Letterboxd) ou uma lista de títulos, um por linha.",file:"Escolher um ficheiro CSV",save:"Guardar",close:"Fechar",count:"{n} filmes na máquina",empty:"A máquina está vazia. Importa a watchlist para começar.",err:"Nenhum filme reconhecido. Verifica o conteúdo colado.",ticket:"Sessão surpresa desta noite"},
+ja:{n:"日本語",h:"映画ルーレット",sub:"何を観るか迷ったら、運に任せよう。",draw:"映画を引く",again:"もう一度",view:"Letterboxdで見る",imp:"ウォッチリスト",impTitle:"ウォッチリストを読み込む",impHelp:"watchlist.csv（Letterboxdのエクスポート）の中身、またはタイトルを1行ずつ貼り付けてください。",file:"CSVファイルを選ぶ",save:"保存",close:"閉じる",count:"ルーレットに{n}本",empty:"ルーレットは空です。ウォッチリストを読み込んでください。",err:"映画が見つかりません。貼り付けた内容を確認してください。",ticket:"今夜のサプライズ上映"},
+ar:{n:"العربية",h:"يانصيب الأفلام",sub:"لا تعرف ماذا تشاهد؟ دع الصدفة تختار.",draw:"اسحب فيلمًا",again:"أعد السحب",view:"عرض على Letterboxd",imp:"قائمتي",impTitle:"استيراد قائمة المشاهدة",impHelp:"الصق محتوى watchlist.csv (تصدير Letterboxd) أو قائمة عناوين، عنوان في كل سطر.",file:"اختيار ملف CSV",save:"حفظ",close:"إغلاق",count:"{n} فيلمًا في الآلة",empty:"الآلة فارغة. استورد قائمة المشاهدة للبدء.",err:"لم يتم التعرف على أي فيلم. تحقق من المحتوى الملصق.",ticket:"عرض مفاجئ هذا المساء"}
+};
+const $=s=>document.querySelector(s),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=store.get("rf-lang");if(!L[lang])lang="fr";
+let films=[];try{films=JSON.parse(store.get("rf-films")||"[]")}catch(e){}
+let cur=null,busy=false;
+
+/* langues */
+$("#lang").innerHTML=Object.keys(L).map(k=>`<option value="${k}">${L[k].n}</option>`).join("");
+function applyLang(){
+  const t=L[lang];$("#lang").value=lang;
+  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t[e.dataset.i]);
+  document.title=t.h;refresh();
+}
+$("#lang").onchange=e=>{lang=e.target.value;store.set("rf-lang",lang);applyLang()};
+function refresh(){
+  const has=films.length>0;
+  $("#count").textContent=has?L[lang].count.replace("{n}",films.length):"";
+  $("#empty").hidden=has;$("#go").disabled=!has;
+}
+
+/* import CSV */
+function csv(t){const r=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==","){row.push(f);f=""}else if(c=="\n"||c=="\r"){if(c=="\r"&&t[i+1]=="\n")i++;row.push(f);r.push(row);row=[];f=""}else f+=c}row.push(f);r.push(row);return r.filter(x=>x.some(v=>v.trim()))}
+function parse(t){
+  const r=csv(t.replace(/^\uFEFF/,""));if(!r.length)return[];
+  const h=r[0].map(x=>x.trim().toLowerCase()),ni=h.indexOf("name");
+  let out;
+  if(ni>-1){const yi=h.indexOf("year"),ui=h.findIndex(x=>x.includes("uri"));
+    out=r.slice(1).map(x=>({t:(x[ni]||"").trim(),y:(x[yi]||"").trim(),u:(x[ui]||"").trim()}))}
+  else out=t.split(/\r?\n/).map(l=>{l=l.trim();const m=l.match(/^(.*?)\s*\((\d{4})\)$/);return m?{t:m[1],y:m[2],u:""}:{t:l,y:"",u:""}});
+  return out.filter(f=>f.t);
+}
+$("#imp").onclick=()=>{$("#err").textContent="";$("#dlg").showModal()};
+$("#close").onclick=()=>$("#dlg").close();
+$("#file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("#ta").value=r.result};r.readAsText(f)};
+$("#save").onclick=()=>{
+  const list=parse($("#ta").value);
+  if(!list.length){$("#err").textContent=L[lang].err;return}
+  films=list;store.set("rf-films",JSON.stringify(films));cur=null;
+  $("#tk").classList.remove("show");$("#after").hidden=true;$("#go").hidden=false;
+  $("#dlg").close();refresh();
+};
+
+/* machine : boules dans le globe */
+const cx=$("#cv").getContext("2d");cx.scale(2,2);
+const R=140,C=150,cols=[["#e8525c","#8e1420"],["#f6cf6a","#a8741a"],["#f7efd8","#b9a679"]];
+const balls=Array.from({length:24},(_,i)=>({x:C+(Math.random()-.5)*150,y:C+(Math.random()-.5)*150,vx:0,vy:0,r:17,c:cols[i%3]}));
+let spin=false;
+function tick(){
+  for(const b of balls){b.vy+=.3;if(spin){b.vx+=(Math.random()-.5)*2.6;b.vy-=Math.random()*1.2}b.vx*=.995;b.vy*=.995;b.x+=b.vx;b.y+=b.vy}
+  for(let i=0;i<balls.length;i++)for(let j=i+1;j<balls.length;j++){
+    const a=balls[i],b=balls[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01,m=a.r+b.r;
+    if(d<m){const nx=dx/d,ny=dy/d,o=(m-d)/2;a.x-=nx*o;a.y-=ny*o;b.x+=nx*o;b.y+=ny*o;
+      const k=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;if(k>0){a.vx-=k*nx;a.vy-=k*ny;b.vx+=k*nx;b.vy+=k*ny}}}
+  cx.clearRect(0,0,300,300);
+  for(const b of balls){
+    const dx=b.x-C,dy=b.y-C,d=Math.hypot(dx,dy)||.01;
+    if(d+b.r>R-4){const nx=dx/d,ny=dy/d;b.x=C+nx*(R-4-b.r);b.y=C+ny*(R-4-b.r);const k=b.vx*nx+b.vy*ny;if(k>0){b.vx-=1.6*k*nx;b.vy-=1.6*k*ny}}
+    const g=cx.createRadialGradient(b.x-5,b.y-6,2,b.x,b.y,b.r);g.addColorStop(0,b.c[0]);g.addColorStop(1,b.c[1]);
+    cx.fillStyle=g;cx.beginPath();cx.arc(b.x,b.y,b.r,0,7);cx.fill();
+    cx.fillStyle="#ffffff88";cx.beginPath();cx.ellipse(b.x-5,b.y-7,4,2.5,-.6,0,7);cx.fill();
+  }
+  requestAnimationFrame(tick);
+}
+tick();
+
+/* tirage */
+function pick(){let f;do{f=films[Math.floor(Math.random()*films.length)]}while(films.length>1&&f===cur);return f}
+async function go(){
+  if(busy||!films.length)return;busy=true;
+  const egg=$("#egg"),tk=$("#tk"),m=$("#m");
+  tk.classList.remove("show");$("#after").hidden=true;$("#go").hidden=true;
+  egg.hidden=true;egg.className="egg";
+  m.classList.add("spin");spin=true;
+  await wait(2300);spin=false;m.classList.remove("spin");
+  cur=pick();
+  $("#tt").textContent=cur.t;$("#ty").textContent=cur.y;
+  $("#ts").textContent="N° "+String(Math.floor(Math.random()*900000)+100000);
+  $("#view").href=cur.u||"https://letterboxd.com/search/films/"+encodeURIComponent((cur.t+" "+cur.y).trim())+"/";
+  egg.hidden=false;void egg.offsetWidth;egg.classList.add("drop");
+  await wait(950);
+  egg.classList.add("open");tk.classList.add("show");
+  await wait(1000);
+  $("#after").hidden=false;busy=false;
+}
+$("#go").onclick=go;$("#again").onclick=go;
+applyLang();
+if(!films.length)setTimeout(()=>$("#imp").click(),600);
+</script>
+</body>
+</html>
